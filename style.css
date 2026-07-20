@@ -1,7 +1,9 @@
 /* Google Fonts Import */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* CSS Variables */
+/* ==========================================
+   CSS VARIABLES & GLOBAL RESET
+   ========================================== */
 :root {
   --bg-dark: #0a0c10;
   --bg-card: rgba(255, 255, 255, 0.03);
@@ -14,22 +16,20 @@
   --text-muted: #94a3b8;
 }
 
-
-/* Global Styles with Full Body Background */
 body {
   font-family: 'Poppins', sans-serif;
   color: var(--text-primary);
   overflow-x: hidden;
-  
-  /* Global background image with a dark overlay */
   background: linear-gradient(rgba(10, 12, 16, 0.88), rgba(10, 12, 16, 0.88)), url('bgall.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-attachment: fixed; /* Creates a clean fixed background effect while scrolling */
+  background-attachment: fixed;
 }
 
-/* Typography Helpers */
+/* ==========================================
+   TYPOGRAPHY
+   ========================================== */
 h1, h2, h3 {
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -54,7 +54,9 @@ h2 {
   margin-bottom: 0.5rem;
 }
 
-/* Navbar Modernization */
+/* ==========================================
+   NAVIGATION
+   ========================================== */
 .navbar {
   background-color: rgba(10, 12, 16, 0.85) !important;
   backdrop-filter: blur(12px);
@@ -87,31 +89,15 @@ h2 {
   transform: translateY(-1px);
 }
 
-/* Section Spacing */
+/* ==========================================
+   LAYOUT & SECTIONS
+   ========================================== */
 section {
   padding: 90px 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
 }
-/* Typewriter Effect Styles */
-.typed-accent {
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 600;
-}
 
-.cursor {
-  font-weight: 300;
-  color: var(--accent-cyan);
-  animation: blink 0.7s infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Hero / Home Section */
+/* Hero / Home Section (Merged & Optimized) */
 #home {
   min-height: 90vh;
   display: flex;
@@ -120,24 +106,10 @@ section {
   align-items: center;
   text-align: center;
   position: relative;
-  /* Multi-layered glow + grid pattern background */
   background: 
+    linear-gradient(rgba(10, 12, 16, 0.75), rgba(10, 12, 16, 0.85)),
     radial-gradient(circle at 50% 40%, rgba(0, 242, 254, 0.18) 0%, rgba(79, 172, 254, 0.08) 35%, transparent 70%),
-    radial-gradient(circle at 80% 20%, rgba(0, 242, 254, 0.08) 0%, transparent 40%);
-  background-color: var(--bg-dark);
-}
-
-/* Hero / Home Section */
-#home {
-  min-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  /* Dark overlay so text stays readable over home.jpg */
-  background: linear-gradient(rgba(10, 12, 16, 0.75), rgba(10, 12, 16, 0.85)), url('home.jpg');
+    url('home.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -158,11 +130,46 @@ section {
   max-width: 600px;
 }
 
-/* Frosted Glass Cards (Used across sections) */
+/* ==========================================
+   ANIMATIONS & EFFECTS
+   ========================================== */
+.typed-accent {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+.cursor {
+  font-weight: 300;
+  color: var(--accent-cyan);
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   CARDS & COMPONENTS
+   ========================================== */
 .expertise-card, .experience-card, .cert-card, .contact-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 16px;
   padding: 2rem;
   height: 100%;
@@ -176,7 +183,13 @@ section {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 242, 254, 0.1);
 }
 
-/* About Section Profile Image Styling */
+.icon-box, .cert-icon-box, .contact-icon {
+  font-size: 2rem;
+  color: var(--accent-cyan);
+  margin-bottom: 1rem;
+}
+
+/* Profile Image Styling */
 .profile-img-wrapper {
   width: 170px;
   height: 170px;
@@ -213,19 +226,9 @@ section {
   color: #000;
 }
 
-/* Icon Box Styling */
-.icon-box, .cert-icon-box, .contact-icon {
-  font-size: 2rem;
-  color: var(--accent-cyan);
-  margin-bottom: 1rem;
-}
-
-/* Experience Cards Bullet Styling */
 /* ==========================================
-   WORK EXPERIENCE & TIMELINE STYLING
+   WORK EXPERIENCE & TIMELINE
    ========================================== */
-
-/* Timeline Outer Container */
 .timeline-wrapper {
   position: relative;
   max-width: 900px;
@@ -233,7 +236,6 @@ section {
   padding-left: 30px;
 }
 
-/* Glowing Vertical Line */
 .timeline-wrapper::before {
   content: '';
   position: absolute;
@@ -249,7 +251,6 @@ section {
   margin-bottom: 2.5rem;
 }
 
-/* Glowing Timeline Dot */
 .timeline-dot {
   position: absolute;
   left: -25px;
@@ -263,15 +264,8 @@ section {
   z-index: 2;
 }
 
-/* Enhanced Experience Card */
 .experience-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
   border-left: 3px solid var(--accent-cyan);
-  backdrop-filter: blur(12px);
-  border-radius: 12px;
-  padding: 2rem;
-  transition: all 0.35s ease;
 }
 
 .experience-card:hover {
@@ -311,7 +305,6 @@ section {
   margin-bottom: 0.5rem;
 }
 
-/* Tech Stack Pill Badges */
 .tech-tags {
   display: flex;
   flex-wrap: wrap;
@@ -328,7 +321,10 @@ section {
   border-radius: 20px;
   letter-spacing: 0.5px;
 }
-/* Skill Progress Bars */
+
+/* ==========================================
+   SKILLS & PROGRESS BARS
+   ========================================== */
 .skill-item {
   margin-bottom: 1.8rem;
 }
@@ -351,13 +347,45 @@ section {
 
 .progress-bar-fill {
   height: 100%;
-  width: 0%; /* Dynamic fill handled by JS */
+  width: 0%;
   background: var(--gradient-primary);
   border-radius: 10px;
   transition: width 1.2s cubic-bezier(0.1, 0.5, 0.1, 1);
 }
 
-/* Contact Links */
+/* ==========================================
+   STAT CARDS
+   ========================================== */
+.stat-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  min-height: 110px;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 242, 254, 0.5);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.stat-number {
+  color: var(--accent-cyan);
+  line-height: 1;
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.825rem;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   CONTACT
+   ========================================== */
 .contact-card a {
   color: var(--text-muted);
   text-decoration: none;
@@ -366,45 +394,4 @@ section {
 
 .contact-card a:hover {
   color: var(--accent-cyan);
-}
-
-/* Scroll Reveal Animations */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-./* Stat Cards Design */
-.stat-card {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    min-height: 110px; /* Reduced vertical height */
-}
-
-/* Hover Lift Effect */
-.stat-card:hover {
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(13, 110, 253, 0.5); /* Accent color on hover */
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-}
-
-/* Stat Typography */
-.stat-number {
-    color: #3b82f6; /* Vibrant accent color */
-    line-height: 1;
-}
-
-.stat-label {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.825rem;
-    letter-spacing: 1px;
 }
