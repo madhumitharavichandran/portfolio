@@ -16,6 +16,10 @@
   --text-muted: #94a3b8;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
   color: var(--text-primary);
@@ -58,14 +62,31 @@ h2 {
    NAVIGATION
    ========================================== */
 .navbar {
-  background-color: rgba(10, 12, 16, 0.85) !important;
+  background-color: rgba(10, 12, 16, 0.95) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
   padding: 1rem 2rem;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 1000 !important;
+}
+
+.navbar-toggler {
+  position: relative;
+  z-index: 1001;
+  cursor: pointer;
+}
+
+/* Enhances readability when mobile menu drops down */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background-color: rgba(10, 12, 16, 0.98);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    border: 1px solid var(--border-color);
+  }
 }
 
 .navbar-brand {
@@ -97,10 +118,9 @@ section {
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
 }
 
-/* Hero / Home Section (Merged & Optimized) */
 /* Hero / Home Section */
 #home {
-  min-height: calc(100vh - 56px); /* Full height minus fixed navbar */
+  min-height: calc(100vh - 56px);
   display: flex;
   align-items: center;
   justify-content: center;
