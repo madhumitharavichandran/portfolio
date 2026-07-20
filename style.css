@@ -379,3 +379,32 @@ section {
   opacity: 1;
   transform: translateY(0);
 }
+./* Stat Cards Design */
+.stat-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    min-height: 110px; /* Reduced vertical height */
+}
+
+/* Hover Lift Effect */
+.stat-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(13, 110, 253, 0.5); /* Accent color on hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Stat Typography */
+.stat-number {
+    color: #3b82f6; /* Vibrant accent color */
+    line-height: 1;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.825rem;
+    letter-spacing: 1px;
+}
