@@ -47,12 +47,64 @@
         </div> 
     </nav>
 
-    <!-- Home Section -->
-    <section id="home">
-        <h1>Madhumitha Ravichandran</h1>
-        <p>I am a <span id="typewriter-text" class="typed-accent"></span><span class="cursor">|</span></p>
+    <!-- Home / Hero Section -->
+    <section id="home" class="d-flex align-items-center justify-content-center text-center py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Madhumitha Ravichandran</h1>
+            
+            <!-- Professional Tagline -->
+            <p class="lead text-secondary my-3">
+                Software Engineer | Java Full Stack Developer | React | Spring Boot | AWS | Document Controller
+            </p>
+            
+            <p class="fs-5">I am a <span id="typewriter-text" class="typed-accent"></span><span class="cursor">|</span></p>
+
+            <!-- Hero Action Buttons -->
+            <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+                <a href="#contact" class="btn btn-primary btn-lg px-4">Hire Me</a>
+                <a href="resume.pdf" target="_blank" class="btn btn-outline-light btn-lg px-4" download>Download Resume</a>
+            </div>
+        </div>
     </section>
 
+    <!-- Professional Statistics Section -->
+<section id="stats" class="py-4 reveal">
+    <div class="container">
+        <div class="row g-3 text-center justify-content-center">
+            <!-- Stat Card 1 -->
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3 rounded-4 h-100 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="stat-number display-6 fw-bold mb-1">5+</h2>
+                    <span class="stat-label text-uppercase fw-semibold">Certifications</span>
+                </div>
+            </div>
+            
+            <!-- Stat Card 2 -->
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3 rounded-4 h-100 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="stat-number display-6 fw-bold mb-1">10+</h2>
+                    <span class="stat-label text-uppercase fw-semibold">Technical Skills</span>
+                </div>
+            </div>
+            
+            <!-- Stat Card 3 -->
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3 rounded-4 h-100 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="stat-number display-6 fw-bold mb-1">3+</h2>
+                    <span class="stat-label text-uppercase fw-semibold">Academic Projects</span>
+                </div>
+            </div>
+            
+            <!-- Stat Card 4 -->
+            <div class="col-6 col-md-3">
+                <div class="stat-card p-3 rounded-4 h-100 d-flex flex-column justify-content-center align-items-center">
+                    <h2 class="stat-number display-6 fw-bold mb-1">100%</h2>
+                    <span class="stat-label text-uppercase fw-semibold">Dedication</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
     <!-- About Section -->
     <section id="about" class="reveal">
         <div class="about-hero">
@@ -65,10 +117,10 @@
         <div class="container about-content text-center">
             <span class="subtitle">ABOUT ME</span>
             <h2>SOFTWARE ENGINEER</h2>
-            <p class="mx-auto">
-                I am a Full-Stack Software Engineer with over 3 years of experience building robust backend systems, designing secure database architectures, and engineering highly interactive user interfaces. I enjoy bridging the gap between clean structural application logic and beautiful, minimalist web presentation.
+            <p class="mx-auto fs-5 text-white-50" style="max-width: 800px; line-height: 1.8;">
+                I am a Computer Science graduate and Java Full Stack Developer with hands-on experience in Java, Spring Boot, React, MySQL, and AWS. I have also worked in IT support, administration, and customer service, where I developed strong problem-solving, documentation, and communication skills. I enjoy building reliable software solutions and continuously learning new technologies.
             </p>
-            <a href="https://www.linkedin.com/in/madhumitha-ravichandran-7ba869218" target="_blank" class="read-more-btn">READ MORE</a>
+            <a href="https://www.linkedin.com/in/madhumitha-ravichandran-7ba869218" target="_blank" class="read-more-btn mt-3">READ MORE</a>
         </div>
     </section>
 
@@ -363,14 +415,12 @@
             const toggler = document.getElementById('menuToggler');
             const menu = document.getElementById('navbarSupportedContent');
 
-            // Manual toggle backup in case Bootstrap JS fails to load
             if (toggler && menu) {
                 toggler.addEventListener('click', function () {
                     menu.classList.toggle('show');
                 });
             }
 
-            // Auto-close menu when clicking any nav link
             document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
                 link.addEventListener('click', () => {
                     if (menu.classList.contains('show')) {
