@@ -98,14 +98,15 @@ section {
 }
 
 /* Hero / Home Section (Merged & Optimized) */
+/* Hero / Home Section */
 #home {
-  min-height: 90vh;
+  min-height: calc(100vh - 56px); /* Full height minus fixed navbar */
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
   position: relative;
+  padding: 3rem 0;
   background: 
     linear-gradient(rgba(10, 12, 16, 0.75), rgba(10, 12, 16, 0.85)),
     radial-gradient(circle at 50% 40%, rgba(0, 242, 254, 0.18) 0%, rgba(79, 172, 254, 0.08) 35%, transparent 70%),
@@ -113,6 +114,10 @@ section {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+#home .container {
+  width: 100%;
 }
 
 #home h1 {
