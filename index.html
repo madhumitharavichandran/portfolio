@@ -55,7 +55,7 @@
             
             <!-- Professional Tagline -->
             <p class="lead text-secondary my-3" style="max-width: 800px;">
-                Software Engineer | Java Full Stack Developer | React | Spring Boot | AWS | Document Controller
+                Software Engineer | Java Full Stack Developer | React | Spring Boot  | Backend Developer
             </p>
             
             <p class="fs-5">I am a <span id="typewriter-text" class="typed-accent"></span><span class="cursor">|</span></p>
@@ -419,7 +419,7 @@
             const navCollapse = document.getElementById('navbarSupportedContent');
 
             navLinks.forEach(link => {
-                link.addEventListener('click', () => {
+                link.addEventListener('click',  function()  {
                     if (navCollapse.classList.contains('show')) {
                         const bsCollapse = bootstrap.Collapse.getInstance(navCollapse) || new bootstrap.Collapse(navCollapse);
                         bsCollapse.hide();
